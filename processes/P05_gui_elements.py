@@ -1,23 +1,23 @@
-# processes/P05_gui_elements.py
-
 # Import Libraries that are required to adjust sys path
-import sys
-from pathlib import Path
+import sys                      # Provides access to system-specific parameters and functions
+from pathlib import Path        # Offers an object-oriented interface for filesystem paths
 
 # Adjust sys.path so we can import modules from the parent folder
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.dont_write_bytecode = True
+sys.dont_write_bytecode = True  # Prevents _pycache_ creation
 
-# Project packages
-from processes.P00_set_packages import *  # brings in tk/ttk/queue/threading/messagebox if you centralize
+# Import Project Libraries
+from processes.P00_set_packages import *
 
-# If not centralized, uncomment these:
-# import tkinter as tk
-# from tkinter import ttk, messagebox
-# import threading, queue
+# ====================================================================================================
 
-# Static lists for UI
+# Import shared functions and file paths from other folders
 from processes.P04_static_lists import TESCO_BASE_URL, CATEGORIES, build_url
+
+
+
+
+# ====================================================================================================
 
 BASE = TESCO_BASE_URL
 

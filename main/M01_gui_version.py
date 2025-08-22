@@ -1,35 +1,23 @@
-# M03_gui_version.py
-
 # Import Libraries that are required to adjust sys path
-import sys
-from pathlib import Path
+import sys                      # Provides access to system-specific parameters and functions
+from pathlib import Path        # Offers an object-oriented interface for filesystem paths
 
 # Adjust sys.path so we can import modules from the parent folder
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.dont_write_bytecode = True
+sys.dont_write_bytecode = True  # Prevents _pycache_ creation
 
-# Project package hub
+# Import Project Libraries
 from processes.P00_set_packages import *
 
-# Explicit imports you likely already centralize; keep here if needed
-from urllib.parse import urljoin
-# Selenium pieces used in your working script
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+# ====================================================================================================
 
-# Helpers from your other modules
+# Import shared functions and file paths from other folders
 from processes.P02_system_processes import detect_os, user_download_folder
 from processes.P05_gui_elements import show_scraper_gui
-from processes.P04_static_lists import (
-    set_page, TESCO_BASE_URL,
-    NUM_REGEX, CURRENCY_REGEX, PENCE_REGEX, SIMPLE_CC_PRICE_REGEX,
-    CURRENCY_WITH_PER_REGEX, MULTIBUY_REGEX, X_FOR_Y_REGEX, BOGO_REGEX,
-    MEAL_REGEX, CHEAPEST_FREE_REGEX,
-)
+from processes.P04_static_lists import set_page, TESCO_BASE_URL, NUM_REGEX, CURRENCY_REGEX, PENCE_REGEX, SIMPLE_CC_PRICE_REGEX, CURRENCY_WITH_PER_REGEX, MULTIBUY_REGEX, X_FOR_Y_REGEX, BOGO_REGEX, MEAL_REGEX, CHEAPEST_FREE_REGEX
+
+
+# ====================================================================================================
 
 # ----------------------------------------------------------------------------------------------------
 # Config (kept from your working script)
